@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Móvil — TAW App</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .qr-page {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+      text-align: center;
+    }
+
+    .qr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.35);
+    }
+
+    /* Badge */
+    .qr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-bottom: 20px;
+      transition: background .3s, border-color .3s, color .3s;
+    }
+    .qr-badge.ready {
+      background: rgba(16,185,129,.12);
+      border: 1px solid rgba(16,185,129,.3);
+      color: #10b981;
+    }
+    .qr-badge.local {
+      background: rgba(245,158,11,.10);
+      border: 1px solid rgba(245,158,11,.3);
+      color: #f59e0b;
+    }
+    .qr-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+    .ready .qr-badge-dot { background: #10b981; }
+    .local .qr-badge-dot { background: #f59e0b; }
+
+    @keyframes pulse-dot {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(.7); }
+    }
+
+    .qr-title {
+      font-size: 24px; font-weight: 800;
+      color: var(--text); margin-bottom: 8px; letter-spacing: -.3px;
+    }
+    .qr-subtitle {
+      font-size: 14px; color: var(--text-2);
+      line-height: 1.65; margin-bottom: 28px;
+    }
+
+    /* QR */
+    #qrcode { display:flex; justify-content:center; margin-bottom:24px; }
+    #qrcode canvas, #qrcode img {
+      border-radius:14px; border:8px solid #fff;
+      box-shadow:0 4px 24px rgba(0,0,0,.25);
+    }
+
+    /* URL pill */
+    .url-pill {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      background:rgba(255,255,255,.05); border:1px solid var(--border-2);
+      border-radius:10px; padding:12px 16px; margin-bottom:20px; word-break:break-all;
+    }
+    .url-pill-text {
+      font-size:13px; color:var(--accent);
+      font-family:'Courier New',monospace; font-weight:600;
+    }
+
+    /* Custom URL section */
+    .custom-section {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .custom-section-title {
+      font-size: 13px; font-weight: 700;
+      color: var(--text); margin-bottom: 4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .custom-section-desc {
+      font-size: 12px; color: var(--text-2);
+      line-height: 1.6; margin-bottom: 14px;
+    }
+    .custom-input-row {
+      display: flex; gap: 8px;
+    }
+    .custom-input {
+      flex: 1; height: 42px; padding: 0 12px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--border-2);
+      border-radius: 9px; color: var(--text); font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color .2s;
+    }
+    .custom-input:focus { outline:none; border-color:var(--accent); }
+    .custom-input::placeholder { color: var(--text-3); }
+    .save-btn {
+      height: 42px; padding: 0 16px;
+      background: var(--accent); border: none; border-radius: 9px;
+      color: #000; font-weight: 700; font-size: 13px;
+      cursor: pointer; white-space: nowrap; transition: opacity .2s;
+    }
+    .save-btn:hover { opacity: .85; }
+    .clear-custom-btn {
+      height: 42px; padding: 0 14px;
+      background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.25);
+      border-radius: 9px; color: #ef4444;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: opacity .2s; white-space: nowrap;
+    }
+    .clear-custom-btn:hover { opacity: .75; }
+    .saved-indicator {
+      font-size: 11px; color: #10b981;
+      margin-top: 8px; display: none;
+    }
+
+    /* Steps */
+    .steps { display:flex; flex-direction:column; gap:10px; text-align:left; }
+    .step {
+      display:flex; align-items:center; gap:12px;
+      background:rgba(255,255,255,.03); border:1px solid var(--border);
+      border-radius:10px; padding:12px 14px;
+    }
+    .step-num {
+      min-width:28px; height:28px; background:var(--accent);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:13px; font-weight:800; color:#000; flex-shrink:0;
+    }
+    .step-text { font-size:13px; color:var(--text-2); line-height:1.5; }
+
+    /* Local warning */
+    .local-warning {
+      background: rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.22);
+      border-radius:12px; padding:14px 16px; margin-bottom:20px;
+      text-align:left; display:none;
+    }
+    .local-warning p { font-size:13px; color:#f59e0b; margin:0; line-height:1.6; }
+
+    .back-link {
+      display:inline-block; margin-top:22px;
+      color:var(--text-2); text-decoration:none; font-size:13px; transition:color .2s;
+    }
+    .back-link:hover { color:var(--accent); }
+
+    .divider {
+      border:none; border-top:1px solid var(--border);
+      margin: 24px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-logo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+    </svg>
+    <span class="logo-text">TAW App</span>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html" class="nav-btn">← Formulario</a>
+    <a href="dashboard.html" class="nav-btn">Dashboard</a>
+  </nav>
+</header>
+
+<main class="qr-page">
+  <div class="qr-card">
+
+    <div class="qr-badge ready" id="qrBadge">
+      <span class="qr-badge-dot"></span>
+      <span id="qrBadgeText">QR listo para escanear</span>
+    </div>
+
+    <div class="qr-title">Acceso desde el móvil</div>
+    <div class="qr-subtitle">
+      Muestra este código al operario.<br>
+      Solo tiene que apuntar la cámara y ya está.
+    </div>
+
+    <!-- Local-only warning -->
+    <div class="local-warning" id="localWarning">
+      <p>⚠️ <strong>Solo funciona en esta WiFi.</strong> Para que funcione desde cualquier red, pega la URL de Netlify en el recuadro de abajo.</p>
+    </div>
+
+    <!-- URL pill -->
+    <div class="url-pill" id="urlPill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);flex-shrink:0">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      <span class="url-pill-text" id="urlPillText">Calculando URL…</span>
+    </div>
+
+    <!-- QR code -->
+    <div id="qrcode"></div>
+
+    <hr class="divider">
+
+    <!-- Custom URL (Netlify) -->
+    <div class="custom-section">
+      <div class="custom-section-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        URL pública (funciona desde cualquier red)
+      </div>
+      <div class="custom-section-desc">
+        Si has subido la app a Netlify, pega aquí la URL. El QR la usará siempre y funcionará desde cualquier móvil, en cualquier lugar, sin WiFi del almacén.
+      </div>
+      <div class="custom-input-row">
+        <input class="custom-input" id="customUrlInput" type="url"
+               placeholder="https://tu-app.netlify.app">
+        <button class="save-btn" id="saveCustomBtn">Guardar</button>
+        <button class="clear-custom-btn" id="clearCustomBtn" style="display:none">Quitar</button>
+      </div>
+      <div class="saved-indicator" id="savedIndicator">✓ URL guardada — el QR ahora funciona desde cualquier red</div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">El supervisor abre esta pantalla en el PC del almacén</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">El operario escanea el código QR con la cámara de su móvil</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">La aplicación se abre directamente — sin apps, sin instalaciones</div>
+      </div>
+    </div>
+
+  </div>
+  <a href="index.html" class="back-link">← Volver al formulario</a>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/db.js"></script>
+<script>
+(function () {
+  I18n.init();
+
+  const STORAGE_KEY = 'taw_custom_qr_url';
+  let currentUrl = '';
+
+  // ── Determine base URL ───────────────────────────────────────────────────────
+  function getAutoUrl() {
+    const loc = window.location;
+    if (loc.protocol === 'file:') return null; // local file, can't detect
+    return loc.origin + loc.pathname.replace(/\/[^/]*$/, '/index.html');
+  }
+
+  // ── Generate QR ──────────────────────────────────────────────────────────────
+  function generateQR(url) {
+    currentUrl = url;
+    document.getElementById('urlPillText').textContent = url;
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+    new QRCode(container, {
+      text: url,
+      width: 240, height: 240,
+      colorDark: '#000000', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  // ── Update badge & warning based on URL type ────────────────────────────────
+  function updateBadge(isPublic) {
+    const badge = document.getElementById('qrBadge');
+    const badgeText = document.getElementById('qrBadgeText');
+    const warning = document.getElementById('localWarning');
+
+    if (isPublic) {
+      badge.className = 'qr-badge ready';
+      badgeText.textContent = 'QR listo — funciona desde cualquier red';
+      warning.style.display = 'none';
+    } else {
+      badge.className = 'qr-badge local';
+      badgeText.textContent = 'Solo funciona en esta WiFi';
+      warning.style.display = 'block';
+    }
+  }
+
+  // ── Init: check for saved custom URL first ───────────────────────────────────
+  function init() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const autoUrl = getAutoUrl();
+
+    if (saved) {
+      // Saved public URL — use it always
+      generateQR(saved);
+      updateBadge(true);
+      document.getElementById('customUrlInput').value = saved;
+      document.getElementById('savedIndicator').style.display = 'block';
+      document.getElementById('clearCustomBtn').style.display = 'inline-flex';
+    } else if (autoUrl) {
+      // Auto-detected local URL
+      generateQR(autoUrl);
+      // Check if it looks like a public URL (not localhost / 127.x / 192.x / 10.x)
+      const isPublic = !/localhost|127\.|192\.168\.|10\.\d+\.\d+\.|172\.(1[6-9]|2\d|3[01])\./.test(autoUrl);
+      updateBadge(isPublic);
+    } else {
+      // file:// — no auto URL
+      document.getElementById('urlPillText').textContent = 'Sin URL detectada';
+      document.getElementById('qrcode').innerHTML =
+        '<div style="width:240px;height:240px;display:flex;align-items:center;justify-content:center;' +
+        'border-radius:14px;border:8px solid #fff;background:#1a1a2e;color:#f59e0b;font-size:12px;' +
+        'text-align:center;padding:16px;box-sizing:border-box;line-height:1.6;">' +
+        'Pega la URL de Netlify<br>en el recuadro de abajo<br>y pulsa Guardar</div>';
+      updateBadge(false);
+    }
+  }
+
+  // ── Save custom URL ──────────────────────────────────────────────────────────
+  document.getElementById('saveCustomBtn').addEventListener('click', function () {
+    const val = document.getElementById('customUrlInput').value.trim();
+    if (!val) return;
+
+    // Ensure it ends with index.html or similar
+    let url = val;
+    if (!url.match(/\.(html?)$/i) && !url.endsWith('/')) url = url.replace(/\/?$/, '/index.html');
+    else if (url.endsWith('/')) url += 'index.html';
+
+    localStorage.setItem(STORAGE_KEY, url);
+    document.getElementById('customUrlInput').value = url;
+    document.getElementById('savedIndicator').style.display = 'block';
+    document.getElementById('clearCustomBtn').style.display = 'inline-flex';
+    generateQR(url);
+    updateBadge(true);
+  });
+
+  // ── Clear custom URL ─────────────────────────────────────────────────────────
+  document.getElementById('clearCustomBtn').addEventListener('click', function () {
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('customUrlInput').value = '';
+    document.getElementById('savedIndicator').style.display = 'none';
+    document.getElementById('clearCustomBtn').style.display = 'none';
+    // Fall back to auto URL
+    const autoUrl = getAutoUrl();
+    if (autoUrl) {
+      generateQR(autoUrl);
+      updateBadge(false);
+    } else {
+      document.getElementById('urlPillText').textContent = 'Sin URL detectada';
+      document.getElementById('qrcode').innerHTML = '';
+    }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
