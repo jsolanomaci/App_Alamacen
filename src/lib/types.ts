@@ -2,7 +2,6 @@ export type Lang = 'es' | 'en' | 'fr';
 
 export type StatusKey = 'critical' | 'damaged' | 'acceptable' | 'good' | 'excellent';
 
-/** Claves de traducción que corresponden a etiquetas de estado */
 export type StatusLabelKey =
   | 'statusCritical'
   | 'statusDamaged'
@@ -10,7 +9,6 @@ export type StatusLabelKey =
   | 'statusGood'
   | 'statusExcellent';
 
-/** Claves de traducción que corresponden a sub-etiquetas de estado */
 export type StatusSubKey =
   | 'statusCriticalSub'
   | 'statusDamagedSub'
@@ -19,6 +17,9 @@ export type StatusSubKey =
   | 'statusExcellentSub';
 
 export type ToastType = 'success' | 'error' | 'warning';
+
+/** Estado de sincronización con Supabase */
+export type SyncStatus = 'synced' | 'pending' | 'error';
 
 export interface Settings {
   language: Lang;
@@ -37,9 +38,24 @@ export interface WarehouseRecord {
   status: StatusKey;
   statusLabel: string;
   photoUrl: string;
+  syncStatus: SyncStatus;
 }
 
-/** Resumen agregado de un pedido (para el Dashboard agrupado) */
+/** Item en la cola offline (localStorage) — la foto se guarda como base64 */
+export interface PendingItem {
+  id: string;
+  timestamp: string;
+  orderId: string;
+  dealer: string;
+  operator: string;
+  date: string;
+  barcode: string;
+  status: StatusKey;
+  statusLabel: string;
+  photoBase64: string;
+}
+
+/** Resumen agregado de un pedido para el Dashboard agrupado */
 export interface OrderSummary {
   orderId: string;
   dealer: string;

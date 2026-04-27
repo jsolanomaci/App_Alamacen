@@ -306,3 +306,45 @@ tr:hover td { background: rgba(255,255,255,.015); }
 @media (max-width: 380px) {
   .status-grid { grid-template-columns: repeat(2,1fr); }
 }
+
+/* ── ANIMATIONS — spin ───────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .8s linear infinite; }
+.submit-btn:disabled { opacity: .7; cursor: not-allowed; }
+
+/* ── AUTH LOADING ─────────────────────────────── */
+.auth-loading { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
+.auth-spinner { width: 32px; height: 32px; border: 3px solid var(--border-2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+
+/* ── LOGIN PAGE ───────────────────────────────── */
+.login-page { min-height: calc(100vh - 56px); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.login-card { width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border-2); border-radius: 20px; padding: 36px 32px; }
+.login-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.login-brand { font-size: 16px; font-weight: 700; color: var(--accent); }
+.login-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.login-subtitle { font-size: 13px; color: var(--text-2); margin-bottom: 28px; line-height: 1.5; }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-field { display: flex; flex-direction: column; gap: 6px; }
+.login-input-wrap { position: relative; }
+.login-input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.login-input { padding-left: 38px !important; }
+.login-input--pwd { padding-right: 42px !important; }
+.login-eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-3); cursor: pointer; padding: 4px; display: flex; align-items: center; transition: color .15s; }
+.login-eye-btn:hover { color: var(--text); }
+.login-error { display: flex; align-items: center; gap: 8px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.25); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--s-critical); }
+.login-error svg { flex-shrink: 0; }
+.login-submit { margin-top: 4px; }
+.login-footer { font-size: 12px; color: var(--text-3); text-align: center; margin-top: 20px; line-height: 1.5; }
+.btn-spinner { width: 16px; height: 16px; border: 2px solid rgba(0,0,0,.25); border-top-color: #000; border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+
+/* ── DASHBOARD — admin controls ──────────────── */
+.admin-badge { font-size: 11px; color: var(--text-2); background: var(--bg-card); border: 1px solid var(--border-2); padding: 4px 10px; border-radius: 6px; font-family: monospace; }
+.logout-btn { height: 32px; padding: 0 10px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.25); border-radius: 7px; color: var(--s-critical); cursor: pointer; display: flex; align-items: center; transition: all .15s; }
+.logout-btn:hover { background: rgba(239,68,68,.15); }
+.sync-btn { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.3); border-radius: 7px; color: var(--s-acceptable); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; font-family: 'Inter', sans-serif; }
+.sync-btn:hover:not(:disabled) { background: rgba(234,179,8,.15); }
+.sync-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ── DASHBOARD — filas offline ───────────────── */
+.row-pending td { opacity: .75; }
+.row-pending td:first-child { border-left: 3px solid var(--s-acceptable); }
