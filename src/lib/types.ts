@@ -2,6 +2,22 @@ export type Lang = 'es' | 'en' | 'fr';
 
 export type StatusKey = 'critical' | 'damaged' | 'acceptable' | 'good' | 'excellent';
 
+/** Claves de traducción que corresponden a etiquetas de estado */
+export type StatusLabelKey =
+  | 'statusCritical'
+  | 'statusDamaged'
+  | 'statusAcceptable'
+  | 'statusGood'
+  | 'statusExcellent';
+
+/** Claves de traducción que corresponden a sub-etiquetas de estado */
+export type StatusSubKey =
+  | 'statusCriticalSub'
+  | 'statusDamagedSub'
+  | 'statusAcceptableSub'
+  | 'statusGoodSub'
+  | 'statusExcellentSub';
+
 export type ToastType = 'success' | 'error' | 'warning';
 
 export interface Settings {
@@ -20,12 +36,17 @@ export interface WarehouseRecord {
   barcode: string;
   status: StatusKey;
   statusLabel: string;
-  statusEmoji?: string;
   photoUrl: string;
 }
 
-export interface StatusConfig {
-  color: string;
-  labelKey: string;
-  subKey: string;
+/** Resumen agregado de un pedido (para el Dashboard agrupado) */
+export interface OrderSummary {
+  orderId: string;
+  dealer: string;
+  pieceCount: number;
+  operators: string[];
+  lastDate: string;
+  topStatus: StatusKey;
+  topStatusLabel: string;
+  records: WarehouseRecord[];
 }

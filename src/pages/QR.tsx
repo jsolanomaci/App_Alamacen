@@ -9,7 +9,6 @@ export function QR() {
   const STORAGE_KEY = 'taw_custom_qr_url';
 
   useEffect(() => {
-    // We dynamically load qrcode.js since it's only used here
     const script = document.createElement('script');
     script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
     script.async = true;
@@ -17,8 +16,11 @@ export function QR() {
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const generateQR = (targetUrl: string) => {

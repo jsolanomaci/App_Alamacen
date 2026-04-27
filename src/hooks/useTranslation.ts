@@ -2,15 +2,20 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Lang } from '../lib/types';
 import { DB } from '../lib/db';
 
+// ── Diccionario de traducciones ─────────────────────────────────────────────
 export const TRANSLATIONS = {
   es: {
+    // App
     appTitle: 'Registro Almacén',
+    // Navegación
     navDashboard: 'Dashboard',
     navSettings: 'Config',
+    // Secciones del formulario
     sectionControl: 'Control del Pedido',
     sectionProduct: 'Identificación de Pieza',
     sectionStatus: 'Estado de la Pieza',
     sectionPhoto: 'Evidencia Visual',
+    // Campos de control
     labelOrderId: 'ID de Pedido',
     placeholderOrderId: 'Ej: PED-2024-001',
     labelDealer: 'Dealer / Proveedor',
@@ -18,10 +23,12 @@ export const TRANSLATIONS = {
     labelOperator: 'Operario',
     placeholderOperator: 'Nombre del operario',
     labelDate: 'Fecha',
+    // Escáner
     btnScan: 'Escanear Código de Barras',
     btnManualEntry: 'Entrada Manual',
     labelManualBarcode: 'Código de Barras (Manual)',
     placeholderManualBarcode: 'Introducir código manualmente',
+    // Estados
     statusCritical: 'Crítico',
     statusCriticalSub: 'Muy mal',
     statusDamaged: 'Dañado',
@@ -32,29 +39,45 @@ export const TRANSLATIONS = {
     statusGoodSub: 'Bien',
     statusExcellent: 'Excelente',
     statusExcellentSub: 'Perfecto',
+    // Foto
     btnTakePhoto: 'Tomar / Adjuntar Foto',
+    // Envío
     btnSubmit: 'Registrar Pieza',
+    // Escáner modal
     scannerTitle: 'Escanear Código',
     scannerHint: 'Apunta la cámara al código de barras',
     btnCloseScanner: 'Cancelar',
+    // Errores de validación
     errorOrderId: 'El ID de Pedido es obligatorio',
     errorDealer: 'Selecciona un dealer',
     errorOperator: 'El nombre del operario es obligatorio',
     errorStatus: 'Selecciona el estado de la pieza',
     errorPhoto: 'La foto de evidencia es obligatoria',
     errorBarcode: 'Escanea o introduce un código de barras',
+    // Toasts
     toastSuccess: 'Pieza registrada correctamente',
     toastError: 'Corrige los errores antes de continuar',
     toastEmailSent: 'Notificación enviada',
+    // Diálogo post-registro
     confirmReset: '¿Registrar otra pieza del mismo pedido?',
+    confirmResetPieces: 'pieza registrada',
+    confirmResetPiecesPlural: 'piezas registradas',
     btnYes: 'Sí, continuar',
     btnNo: 'Nuevo pedido',
-    dashTitle: 'Dashboard — Registros',
-    dashFilterLabel: 'Filtrer por ID de Pedido',
+    // Dashboard
+    dashTitle: 'Dashboard — Pedidos',
     dashFilterPlaceholder: 'Buscar pedido...',
     dashAll: 'Todos',
     dashExportCSV: 'Exportar CSV',
     dashNoData: 'No hay registros aún',
+    dashParts: 'Piezas',
+    dashOrders: 'Pedidos',
+    dashMostFrequent: 'Estado más frecuente',
+    dashOperators: 'Operarios',
+    dashViewDetail: 'Ver piezas',
+    dashCollapseDetail: 'Cerrar',
+    dashExportOrder: 'Exportar pedido',
+    // Columnas de la tabla
     colOrderId: 'Pedido',
     colDealer: 'Dealer',
     colOperator: 'Operario',
@@ -65,6 +88,7 @@ export const TRANSLATIONS = {
     colActions: 'Acciones',
     btnDelete: 'Eliminar',
     confirmDelete: '¿Eliminar este registro?',
+    // Configuración
     settingsTitle: 'Configuración',
     settingsEmailTitle: 'Destinatarios de Email',
     settingsEmailHint: 'Emails separados por coma',
@@ -124,14 +148,22 @@ export const TRANSLATIONS = {
     toastError: 'Please fix the errors before continuing',
     toastEmailSent: 'Notification sent',
     confirmReset: 'Register another part for the same order?',
+    confirmResetPieces: 'part registered',
+    confirmResetPiecesPlural: 'parts registered',
     btnYes: 'Yes, continue',
     btnNo: 'New order',
-    dashTitle: 'Dashboard — Records',
-    dashFilterLabel: 'Filter by Order ID',
+    dashTitle: 'Dashboard — Orders',
     dashFilterPlaceholder: 'Search order...',
     dashAll: 'All',
     dashExportCSV: 'Export CSV',
     dashNoData: 'No records yet',
+    dashParts: 'Parts',
+    dashOrders: 'Orders',
+    dashMostFrequent: 'Most frequent status',
+    dashOperators: 'Operators',
+    dashViewDetail: 'View parts',
+    dashCollapseDetail: 'Collapse',
+    dashExportOrder: 'Export order',
     colOrderId: 'Order',
     colDealer: 'Dealer',
     colOperator: 'Operator',
@@ -201,14 +233,22 @@ export const TRANSLATIONS = {
     toastError: 'Corrigez les erreurs avant de continuer',
     toastEmailSent: 'Notification envoyée',
     confirmReset: 'Enregistrer une autre pièce pour la même commande?',
+    confirmResetPieces: 'pièce enregistrée',
+    confirmResetPiecesPlural: 'pièces enregistrées',
     btnYes: 'Oui, continuer',
     btnNo: 'Nouvelle commande',
-    dashTitle: 'Tableau de bord — Enregistrements',
-    dashFilterLabel: 'Filtrer par ID Commande',
+    dashTitle: 'Tableau de bord — Commandes',
     dashFilterPlaceholder: 'Rechercher commande...',
     dashAll: 'Tous',
     dashExportCSV: 'Exporter CSV',
     dashNoData: 'Aucun enregistrement',
+    dashParts: 'Pièces',
+    dashOrders: 'Commandes',
+    dashMostFrequent: 'État le plus fréquent',
+    dashOperators: 'Opérateurs',
+    dashViewDetail: 'Voir les pièces',
+    dashCollapseDetail: 'Réduire',
+    dashExportOrder: 'Exporter commande',
     colOrderId: 'Commande',
     colDealer: 'Fournisseur',
     colOperator: 'Opérateur',
@@ -238,8 +278,11 @@ export const TRANSLATIONS = {
 
 export type TranslationKey = keyof typeof TRANSLATIONS.es;
 
+// ── Hook ────────────────────────────────────────────────────────────────────
 export function useTranslation() {
-  const [lang, setLangState] = useState<Lang>(DB.getSettings().language || 'es');
+  const [lang, setLangState] = useState<Lang>(
+    DB.getSettings().language || 'es'
+  );
 
   useEffect(() => {
     const handleSettingsUpdate = () => {
@@ -247,19 +290,25 @@ export function useTranslation() {
       if (newLang !== lang) setLangState(newLang);
     };
     window.addEventListener('settings-updated', handleSettingsUpdate);
-    return () => window.removeEventListener('settings-updated', handleSettingsUpdate);
+    return () =>
+      window.removeEventListener('settings-updated', handleSettingsUpdate);
   }, [lang]);
 
-  const setLang = useCallback((newLang: Lang) => {
-    const settings = DB.getSettings();
-    DB.saveSettings({ ...settings, language: newLang });
-    setLangState(newLang);
-    document.documentElement.lang = newLang;
-  }, []);
+  const setLang = useCallback(
+    (newLang: Lang) => {
+      const settings = DB.getSettings();
+      DB.saveSettings({ ...settings, language: newLang });
+      setLangState(newLang);
+      document.documentElement.lang = newLang;
+    },
+    []
+  );
 
+  /** Devuelve la cadena traducida para la clave dada, con fallback a ES */
   const t = useCallback(
     (key: TranslationKey): string => {
-      return (TRANSLATIONS[lang] as Record<string, string>)[key] ?? (TRANSLATIONS['es'] as Record<string, string>)[key] ?? key;
+      const dict = TRANSLATIONS[lang] as Record<TranslationKey, string>;
+      return dict[key] ?? (TRANSLATIONS.es as Record<TranslationKey, string>)[key] ?? key;
     },
     [lang]
   );

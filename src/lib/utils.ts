@@ -1,21 +1,19 @@
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+// Utilidad para combinar clases CSS condicionales (sin dependencias externas)
+export function cn(...args: (string | false | null | undefined)[]): string {
+  return args.filter(Boolean).join(' ');
 }
 
-// Generate random ID
-export function generateId() {
+// Genera un ID aleatorio único
+export function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
-// Format date to YYYY-MM-DD
-export function todayISO() {
+// Devuelve la fecha de hoy en formato YYYY-MM-DD
+export function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Image compression
+// ── Compresión de imagen ────────────────────────────────────────────────────
 const PHOTO_MAX_PX = 1280;
 const PHOTO_QUALITY = 0.72;
 
@@ -41,14 +39,14 @@ export function compressImage(file: File): Promise<string> {
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
-        if (!ctx) return reject('No canvas context');
+        if (!ctx) return reject(new Error('No canvas context'));
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', PHOTO_QUALITY));
       };
       if (e.target?.result) {
         img.src = e.target.result as string;
       } else {
-        reject('No result');
+        reject(new Error('No result from FileReader'));
       }
     };
     reader.readAsDataURL(file);

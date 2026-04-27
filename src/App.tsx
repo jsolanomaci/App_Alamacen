@@ -10,10 +10,10 @@ function App() {
     <BrowserRouter>
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/"          element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/qr" element={<QR />} />
-        <Route path="/settings" element={<Settings />} />
+        <Route path="/qr"        element={<QR />} />
+        <Route path="/settings"  element={<Settings />} />
       </Routes>
     </BrowserRouter>
   );

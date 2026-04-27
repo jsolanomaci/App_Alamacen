@@ -1,4 +1,4 @@
-import type { StatusKey } from '../lib/types';
+import type { StatusKey, StatusLabelKey, StatusSubKey } from '../lib/types';
 import { useTranslation } from '../hooks/useTranslation';
 import { cn } from '../lib/utils';
 
@@ -8,7 +8,13 @@ interface StatusButtonProps {
   onClick: (status: StatusKey) => void;
 }
 
-const STATUS_CONFIG: Record<StatusKey, { color: string; labelKey: string; subKey: string }> = {
+interface StatusConfig {
+  color: string;
+  labelKey: StatusLabelKey;
+  subKey: StatusSubKey;
+}
+
+const STATUS_CONFIG: Record<StatusKey, StatusConfig> = {
   critical:   { color: '#EF4444', labelKey: 'statusCritical',   subKey: 'statusCriticalSub'   },
   damaged:    { color: '#F97316', labelKey: 'statusDamaged',    subKey: 'statusDamagedSub'    },
   acceptable: { color: '#EAB308', labelKey: 'statusAcceptable', subKey: 'statusAcceptableSub' },
@@ -28,9 +34,9 @@ export function StatusButton({ status, selectedStatus, onClick }: StatusButtonPr
       onClick={() => onClick(status)}
       style={{ '--clr': cfg.color } as React.CSSProperties}
     >
-      <span className="status-indicator"></span>
-      <span className="status-label">{t(cfg.labelKey as any)}</span>
-      <span className="status-sublabel">{t(cfg.subKey as any)}</span>
+      <span className="status-indicator" />
+      <span className="status-label">{t(cfg.labelKey)}</span>
+      <span className="status-sublabel">{t(cfg.subKey)}</span>
     </button>
   );
 }
